@@ -1,5 +1,5 @@
-const express = require('express');
-const path = require('path');
+import express from 'express';
+import path from 'path';
 
 const startServer = (options) => {
 
@@ -7,7 +7,7 @@ const startServer = (options) => {
     const app = express();
 
     //Usar middleware de express para servir contenido estatico
-    app.use(express.static(path.join(__dirname, '../../', publicPath)))
+    app.use(express.static(path.join(process.cwd(), publicPath)))
 
 
     // Middleware para rutas no encontradas (catch-all)
@@ -25,6 +25,4 @@ app.listen(port, () => {
 });
 
 }
-module.exports = {
-    startServer
-};
+export {startServer};
